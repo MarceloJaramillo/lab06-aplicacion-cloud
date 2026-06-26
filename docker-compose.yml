@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    container_name: lab06_usuarios_app
+    ports:
+      - "5001:5001"
+    environment:
+      AWS_REGION: us-east-1
+      S3_BUCKET: lab06-usuarios-marcelo
+      DYNAMODB_TABLE: UsuariosLab06
+      ADMIN_USER: admin
+      ADMIN_PASSWORD: admin123
+      FLASK_SECRET_KEY: lab06-secret-key
+    restart: always
